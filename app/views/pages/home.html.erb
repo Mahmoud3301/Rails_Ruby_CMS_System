@@ -1,0 +1,148 @@
+<div class="home-page">
+
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+
+    <div class="welcome-content">
+      <span class="welcome-label">WELCOME TO YOUR WORKSPACE</span>
+
+      <h1>Manage Your Content <br> With Confidence.</h1>
+
+      <p>
+        Organize your content, manage translations, and keep
+        everything in one simple and powerful platform.
+      </p>
+
+      <%= link_to contents_path, class: "welcome-button" do %>
+        Explore Contents
+        <span>→</span>
+      <% end %>
+    </div>
+
+    <div class="welcome-decoration">
+      <div class="decoration-card decoration-card-one">
+        <span>CMS</span>
+        <strong>Content</strong>
+        <small>Management System</small>
+      </div>
+
+      <div class="decoration-card decoration-card-two">
+        <span>🌐</span>
+        <strong>Multilingual</strong>
+        <small>Content & Translations</small>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- Statistics -->
+  <section class="statistics-section">
+
+    <div class="section-heading">
+      <div>
+        <h2>Overview</h2>
+        <p>Here is a summary of your content system.</p>
+      </div>
+    </div>
+
+    <div class="statistics-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-purple">▦</div>
+
+        <div>
+          <p>Total Contents</p>
+          <h3><%= @statistics[:total_contents] %></h3>
+          <span>Original contents</span>
+        </div>
+      </div>
+
+
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-blue">文</div>
+
+        <div>
+          <p>Total Translations</p>
+          <h3><%= @statistics[:total_translations] %></h3>
+          <span>Translated contents</span>
+        </div>
+      </div>
+
+
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-green">🌐</div>
+
+        <div>
+          <p>Available Languages</p>
+          <h3><%= @total_languages %></h3>
+          <span>Supported languages</span>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- About Section -->
+  <section class="about-section">
+
+    <div class="about-icon">✦</div>
+
+    <div class="about-content">
+      <h2>About CMS Rails</h2>
+
+      <p>
+        CMS Rails is a content management system designed to
+        organize information and manage multilingual content.
+        It allows you to create original content, add translations,
+        manage images, and keep your content organized.
+      </p>
+    </div>
+
+    <%= link_to "Manage Content", contents_path, class: "about-button" %>
+
+  </section>
+
+
+  <!-- Quick Actions -->
+  <section class="quick-actions-section">
+
+    <div class="section-heading">
+      <div>
+        <h2>Quick Actions</h2>
+        <p>Get started with your content management tasks.</p>
+      </div>
+    </div>
+
+    <div class="quick-actions-grid">
+
+      <%= link_to new_content_path, class: "quick-action-card" do %>
+        <span class="quick-action-icon">＋</span>
+
+        <div>
+          <h3>Create Content</h3>
+          <p>Add a new original content.</p>
+        </div>
+
+        <span class="action-arrow">→</span>
+      <% end %>
+
+
+      <%= link_to contents_path, class: "quick-action-card" do %>
+        <span class="quick-action-icon">▤</span>
+
+        <div>
+          <h3>Browse Contents</h3>
+          <p>View and manage existing contents.</p>
+        </div>
+
+        <span class="action-arrow">→</span>
+      <% end %>
+
+    </div>
+
+  </section>
+
+</div>

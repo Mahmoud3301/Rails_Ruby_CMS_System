@@ -1,0 +1,171 @@
+<div class="contents-page">
+
+  <div class="contents-header">
+    <div>
+      <span class="section-label">CONTENT LIBRARY</span>
+      <h2>Manage Your Contents</h2>
+      <p>Browse, organize, and manage your content and translations.</p>
+    </div>
+
+    <%= link_to "＋ Create New Content",
+        new_content_path,
+        class: "primary-button" %>
+  </div>
+
+  <section class="contents-filter">
+
+    <div class="filter-heading">
+      <div>
+        <h3>Content Library</h3>
+        <p>Filter your content by its available translation language.</p>
+      </div>
+
+      <span class="content-count">
+        <%= @contents.size %> Contents
+      </span>
+    </div>
+
+    <%= form_with url: contents_path,
+                  method: :get,
+                  local: true,
+                  class: "filter-form" do %>
+
+      <div class="filter-field">
+
+        <%= label_tag :language_id, "Translation Language" %>
+
+        <%= select_tag :language_id,
+            options_from_collection_for_select(
+              @languages,
+              :id,
+              :name,
+              params[:language_id]
+            ),
+            include_blank: "None" %>
+
+      </div>
+
+      <div class="filter-actions">
+
+        <%= submit_tag "Apply Filter", class: "filter-button" %>
+
+        <%= link_to "Reset",
+            contents_path,
+            class: "reset-button" %>
+
+      </div>
+
+    <% end %>
+
+  </section>
+
+  <section class="contents-grid">
+
+    <% if @contents.any? %>
+
+      <% @contents.each do |content| %>
+
+        <% original_content = content.original_content || content %>
+
+        <article class="content-card">
+
+          <div class="content-card-image">
+
+            <% if original_content.image_path.present? %>
+
+              <%= image_tag content_image_path(
+                    File.basename(original_content.image_path)
+                  ),
+                  alt: content.name,
+                  class: "content-thumbnail" %>
+
+            <% else %>
+
+              <div class="content-image-placeholder">
+                <span>▧</span>
+                <p>No Image Available</p>
+              </div>
+
+            <% end %>
+
+            <span class="content-language-badge">
+              <%= content.language.name %>
+            </span>
+
+          </div>
+
+          <div class="content-card-body">
+
+            <h3>
+              <%= link_to content.name,
+                  content_path(original_content) %>
+            </h3>
+
+            <p class="content-description">
+              <%= truncate(content.description, length: 120) %>
+            </p>
+
+            <div class="content-card-meta">
+
+              <div>
+                <span class="meta-label">Translations</span>
+                <strong><%= original_content.translations.size %></strong>
+              </div>
+
+              <div>
+                <span class="meta-label">Content ID</span>
+                <strong>#<%= original_content.id %></strong>
+              </div>
+
+            </div>
+
+            <div class="content-card-actions">
+
+              <%= link_to "View Details",
+                  content_path(original_content),
+                  class: "details-button" %>
+
+              <%= link_to "Edit",
+                  edit_content_path(original_content),
+                  class: "edit-button" %>
+
+              <%= button_to "Delete",
+                  content_path(original_content),
+                  method: :delete,
+                  class: "delete-button",
+                  form: {
+                    class: "delete-form"
+                  },
+                  data: {
+                    turbo_confirm: "Are you sure you want to delete this content and its translations?"
+                  } %>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      <% end %>
+
+    <% else %>
+
+      <div class="empty-contents">
+
+        <div class="empty-icon">▧</div>
+
+        <h3>No Contents Found</h3>
+
+        <p>There are no contents matching your current filter.</p>
+
+        <%= link_to "Create New Content",
+            new_content_path,
+            class: "primary-button" %>
+
+      </div>
+
+    <% end %>
+
+  </section>
+
+</div>

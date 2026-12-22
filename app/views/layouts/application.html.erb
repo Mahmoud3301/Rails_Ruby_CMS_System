@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "CMS Rails" %></title>
+
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="CMS Rails">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+
+    <div class="app-container">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+
+        <!-- Brand -->
+        <div class="sidebar-brand">
+          <div class="brand-icon">C</div>
+
+          <div class="brand-info">
+            <h2>CMS Rails</h2>
+            <span>Management System</span>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="sidebar-menu">
+
+          <p class="menu-label">MAIN MENU</p>
+
+          <!-- Home -->
+          <%= link_to root_path,
+              class: "menu-link #{current_page?(root_path) ? 'active' : ''}" do %>
+
+            <span class="menu-icon">⌂</span>
+            <span>Home</span>
+
+          <% end %>
+
+          <!-- Contents -->
+          <%= link_to contents_path,
+              class: "menu-link #{controller_name == 'contents' ? 'active' : ''}" do %>
+
+            <span class="menu-icon">▦</span>
+            <span>Contents</span>
+
+          <% end %>
+
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+          <div class="sidebar-footer-icon">M</div>
+
+          <div>
+            <strong>CMS Admin</strong>
+            <span>Administrator</span>
+          </div>
+
+        </div>
+
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+          <div>
+            <h1>Content Management</h1>
+            <p>Manage your content and translations in one place.</p>
+          </div>
+
+          <div class="topbar-status">
+            <span class="status-dot"></span>
+            System Active
+          </div>
+
+        </header>
+
+        <!-- Page Content -->
+        <section class="page-content">
+          <%= yield %>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+          <p>Made by Mahmoud Saeed</p>
+
+          <span>
+            CMS Rails &copy; <%= Date.current.year %>
+          </span>
+        </footer>
+
+      </main>
+
+    </div>
+
+  </body>
+</html>

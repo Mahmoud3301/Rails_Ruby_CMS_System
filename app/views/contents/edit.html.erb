@@ -1,0 +1,67 @@
+<div class="edit-page">
+
+  <header class="page-header">
+    <h1>Edit Content</h1>
+    <p>Update your content information.</p>
+  </header>
+
+  <%= form_with model: @content do |form| %>
+
+    <% if @content.errors.any? %>
+      <div class="error-messages">
+        <h3>Please fix the following errors:</h3>
+
+        <ul>
+          <% @content.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= form.label :name, "English Name" %>
+      <%= form.text_field :name, required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :name_ar, "Arabic Name" %>
+      <%= form.text_field :name_ar %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :description, "English Description" %>
+      <%= form.text_area :description, rows: 5 %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :description_ar, "Arabic Description" %>
+      <%= form.text_area :description_ar, rows: 5 %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :image_upload, "Change Content Image" %>
+
+      <% if @content.image_path.present? %>
+        <p>Current Image:</p>
+
+        <%= image_tag "/storage/#{@content.image_path}",
+            width: 200,
+            alt: @content.name %>
+      <% end %>
+
+      <%= form.file_field :image_upload,
+          accept: "image/png,image/jpeg,image/webp" %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Update Content" %>
+
+      <%= link_to "Cancel",
+          content_path(@content),
+          class: "btn btn-secondary" %>
+    </div>
+
+  <% end %>
+
+</div>

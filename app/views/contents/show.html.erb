@@ -1,0 +1,236 @@
+<div class="details-page">
+
+  <!-- Page Header -->
+  <div class="details-header">
+
+    <div>
+      <span class="section-label">CONTENT MANAGEMENT</span>
+
+      <h2>Content Details</h2>
+
+      <p>View and manage your original content and translations.</p>
+    </div>
+
+    <%= link_to "← Back to Contents",
+        contents_path,
+        class: "back-button" %>
+
+  </div>
+
+
+  <!-- Language Selector -->
+  <section class="language-selector-card">
+
+    <div class="language-selector-heading">
+      <h3>Content Language</h3>
+      <p>Select a language to display its content.</p>
+    </div>
+
+    <div class="language-options">
+
+      <% @available_languages.each do |language| %>
+
+        <%= link_to content_path(
+              @content,
+              language_id: language.id
+            ),
+            class: "language-option #{@selected_language.id == language.id ? 'active' : ''}" do %>
+
+          <% if language.name == "Arabic" %>
+            <span class="language-icon">🇪🇬</span>
+          <% elsif language.name == "English" %>
+            <span class="language-icon">🇬🇧</span>
+          <% elsif language.name == "Italian" %>
+            <span class="language-icon">🇮🇹</span>
+          <% else %>
+            <span class="language-icon">🌐</span>
+          <% end %>
+
+          <span><%= language.name %></span>
+
+        <% end %>
+
+      <% end %>
+
+    </div>
+
+  </section>
+
+
+  <!-- Main Content -->
+  <section class="details-content-card">
+
+    <div class="details-image-wrapper">
+
+      <% if @content.image_path.present? %>
+
+        <%= image_tag content_image_path(
+              File.basename(@content.image_path)
+            ),
+            alt: @content.name,
+            class: "details-main-image" %>
+
+      <% else %>
+
+        <div class="details-image-placeholder">
+          No Image Available
+        </div>
+
+      <% end %>
+
+    </div>
+
+
+    <div class="details-content-body">
+
+      <div class="details-content-heading">
+
+        <div>
+          <span class="details-language-label">
+            <%= @selected_language.name %> Content
+          </span>
+
+          <h2><%= @display_content.name %></h2>
+        </div>
+
+        <% if @display_content.translated_id.nil? %>
+          <span class="original-badge">Original Content</span>
+        <% else %>
+          <span class="translation-badge">Translation</span>
+        <% end %>
+
+      </div>
+
+
+      <div class="details-description">
+
+        <h3>Description</h3>
+
+        <p dir="<%= @selected_language.name == 'Arabic' ? 'rtl' : 'ltr' %>">
+          <%= @display_content.description.presence || "No description available." %>
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Translations -->
+  <section class="translations-section">
+
+    <div class="translations-heading">
+
+      <div>
+        <h3>Available Translations</h3>
+        <p>Manage the different language versions of this content.</p>
+      </div>
+
+      <% if @available_languages.size < Language.translation_languages.count + 1 %>
+
+        <%= link_to "+ Add Translation",
+            new_translation_content_path(@content),
+            class: "primary-button" %>
+
+      <% end %>
+
+    </div>
+
+
+    <% if @translations.any? %>
+
+      <div class="translations-grid">
+
+        <% @translations.each do |translation| %>
+
+          <article class="translation-card">
+
+            <div class="translation-card-header">
+
+              <div class="translation-language-icon">
+
+                <% if translation.language.name == "English" %>
+                  🇬🇧
+                <% elsif translation.language.name == "Italian" %>
+                  🇮🇹
+                <% else %>
+                  🌐
+                <% end %>
+
+              </div>
+
+              <div>
+                <h4><%= translation.language.name %></h4>
+                <span>Available Translation</span>
+              </div>
+
+            </div>
+
+
+            <h3><%= translation.name %></h3>
+
+            <p>
+              <%= truncate(translation.description, length: 100) %>
+            </p>
+
+
+            <div class="translation-card-actions">
+
+              <%= link_to "View",
+                  content_path(translation),
+                  class: "translation-view-button" %>
+
+              <%= link_to "Edit",
+                  edit_translation_content_path(translation),
+                  class: "translation-edit-button" %>
+
+            </div>
+
+          </article>
+
+        <% end %>
+
+      </div>
+
+    <% else %>
+
+      <div class="no-translations">
+        <h3>No Translations Yet</h3>
+        <p>This content does not have any translations.</p>
+      </div>
+
+    <% end %>
+
+  </section>
+
+
+  <!-- Content Actions -->
+  <section class="details-management">
+
+    <div>
+      <h3>Manage Original Content</h3>
+      <p>Update or delete the original Arabic content.</p>
+    </div>
+
+    <div class="details-management-actions">
+
+      <%= link_to "Edit Original Content",
+          edit_content_path(@content),
+          class: "management-edit-button" %>
+
+      <%= button_to "Delete Content",
+          content_path(@content),
+          method: :delete,
+          class: "management-delete-button",
+          form: {
+            data: {
+              turbo_confirm: "Are you sure? This will delete the original content and all its translations."
+            }
+          } %>
+
+    </div>
+
+  </section>
+
+</div>

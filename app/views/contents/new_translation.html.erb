@@ -1,0 +1,81 @@
+<div class="form-page">
+
+  <div class="form-page-header">
+    <div>
+      <span class="section-label">CONTENT MANAGEMENT</span>
+      <h2>Create Translation</h2>
+      <p>Add a new language version of your original content.</p>
+    </div>
+
+    <%= link_to "← Back to Details",
+        content_path(@content),
+        class: "back-button" %>
+  </div>
+
+  <div class="content-form-card">
+
+    <div class="form-card-header">
+      <h3>Translation Information</h3>
+      <p>Create a translated version of: <strong><%= @content.name %></strong></p>
+    </div>
+
+    <%= form_with model: @translation,
+        url: create_translation_content_path(@content),
+        method: :post do |form| %>
+
+      <% if @translation.errors.any? %>
+        <div class="form-error-box">
+          <h4>Please fix the following errors:</h4>
+
+          <ul>
+            <% @translation.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="form-section">
+        <h4>Translation Details</h4>
+
+        <div class="form-group">
+          <%= form.label :language_id, "Translation Language" %>
+
+          <%= form.collection_select :language_id,
+              @available_languages,
+              :id,
+              :name,
+              { prompt: "Select a language" },
+              { required: true } %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :name, "Translated Content Name" %>
+
+          <%= form.text_field :name,
+              required: true,
+              placeholder: "Enter translated content name" %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :description, "Translated Description" %>
+
+          <%= form.text_area :description,
+              rows: 6,
+              placeholder: "Enter translated content description" %>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <%= form.submit "Create Translation",
+            class: "submit-button" %>
+
+        <%= link_to "Cancel",
+            content_path(@content),
+            class: "cancel-button" %>
+      </div>
+
+    <% end %>
+
+  </div>
+</div>
